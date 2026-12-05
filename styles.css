@@ -57,13 +57,10 @@ body {
 }
 
 .brand-coin {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  object-fit: cover;
-  transform: scale(1.04);
-  box-shadow: 0 0 14px rgba(255, 200, 50, 0.35);
-  border: 1px solid rgba(255, 215, 70, 0.45);
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255, 200, 50, 0.4));
 }
 
 .brand-text strong {
@@ -183,7 +180,7 @@ button:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 28px;
   border: 1px solid #2d6b38;
   border-radius: 18px;
   background:
@@ -221,7 +218,7 @@ button:hover {
 .hero-copy {
   position: relative;
   z-index: 2;
-  max-width: 520px;
+  max-width: 500px;
 }
 
 label {
@@ -239,7 +236,7 @@ h1, h2 {
 }
 
 h1 {
-  font-size: clamp(54px, 7.2vw, 94px);
+  font-size: clamp(54px, 6.8vw, 92px);
   letter-spacing: -1.5px;
 }
 
@@ -276,34 +273,46 @@ h2 {
   margin-right: 4px;
 }
 
-/* COMPOSICIÓN LOGO + MONEDA EN HÉROE */
+/* COMPOSICIÓN LOGO + MONEDA SEPARADOS LADO A LADO */
 .hero-showcase {
   position: relative;
   z-index: 2;
-  width: 440px;
-  height: 270px;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.hero-logo {
+  width: 265px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 14px rgba(167, 255, 22, 0.25));
+}
+
+.coin-orbit {
+  position: relative;
+  width: 224px;
+  height: 224px;
+  display: grid;
+  place-items: center;
   flex-shrink: 0;
 }
 
 .cyber-ring {
   position: absolute;
-  right: 14px;
-  width: 245px;
-  height: 245px;
+  inset: 0;
   border-radius: 50%;
   border: 1.5px dashed rgba(22, 217, 245, 0.45);
-  box-shadow: 0 0 38px rgba(22, 217, 245, 0.2), inset 0 0 28px rgba(167, 255, 22, 0.14);
+  box-shadow: 0 0 34px rgba(22, 217, 245, 0.2), inset 0 0 24px rgba(167, 255, 22, 0.14);
   animation: spinSlow 28s linear infinite;
 }
 
 .cyber-ring.inner {
-  right: 28px;
-  width: 217px;
-  height: 217px;
-  border: 1px solid rgba(167, 255, 22, 0.4);
+  inset: 13px;
+  border: 1px solid rgba(167, 255, 22, 0.45);
   animation: none;
 }
 
@@ -313,26 +322,12 @@ h2 {
 }
 
 .hero-coin {
-  position: absolute;
-  right: 36px;
-  width: 198px;
-  height: 198px;
-  border-radius: 50%;
-  object-fit: cover;
-  transform: scale(1.03);
-  box-shadow: 0 0 35px rgba(255, 196, 36, 0.4);
-  z-index: 1;
-}
-
-.hero-logo {
   position: relative;
-  left: -58px;
-  width: 295px;
-  height: auto;
-  object-fit: contain;
-  mix-blend-mode: lighten;
-  filter: contrast(1.08) drop-shadow(0 0 18px rgba(167, 255, 22, 0.35));
   z-index: 2;
+  width: 176px;
+  height: 176px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgba(255, 196, 36, 0.45));
 }
 
 /* SECCIONES DE MÉTRICAS Y ACTIVOS */
@@ -719,10 +714,9 @@ footer {
 }
 
 .footer-coin {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  object-fit: cover;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
 }
 
 .footer-brand em {
@@ -737,6 +731,19 @@ footer small {
 }
 
 /* RESPONSIVE */
+@media (max-width: 1080px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 46px 24px 32px;
+  }
+  .hero-showcase {
+    width: 100%;
+    justify-content: center;
+    margin-top: 8px;
+  }
+}
+
 @media (max-width: 960px) {
   .topbar {
     flex-wrap: wrap;
@@ -752,36 +759,6 @@ footer small {
   }
   .main-nav a {
     white-space: nowrap;
-  }
-  .hero {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 44px 22px 26px;
-  }
-  .hero-showcase {
-    width: 100%;
-    max-width: 380px;
-    height: 230px;
-    align-self: center;
-  }
-  .hero-coin {
-    width: 165px;
-    height: 165px;
-    right: 22px;
-  }
-  .cyber-ring {
-    width: 205px;
-    height: 205px;
-    right: 2px;
-  }
-  .cyber-ring.inner {
-    width: 180px;
-    height: 180px;
-    right: 15px;
-  }
-  .hero-logo {
-    width: 240px;
-    left: -42px;
   }
   .assets {
     grid-template-columns: repeat(2, 1fr);
@@ -802,12 +779,27 @@ footer small {
   footer { align-items: flex-start; flex-direction: column; }
 }
 
-@media (max-width: 520px) {
-  .assets { grid-template-columns: 1fr; }
+@media (max-width: 560px) {
+  .hero-showcase {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero-logo {
+    width: 220px;
+  }
+  .coin-orbit {
+    width: 175px;
+    height: 175px;
+  }
+  .hero-coin {
+    width: 138px;
+    height: 138px;
+  }
+  .assets {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 380px) {
   .checks { grid-template-columns: 1fr; }
-  .hero-logo { width: 200px; left: -30px; }
-  .hero-coin { width: 140px; height: 140px; }
 }
