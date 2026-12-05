@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#05090d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>CTRL CAT — Crypto Terminal</title>
+</head>
+<body>
+  <div class="shell">
+    <!-- ENCABEZADO UNIFICADO -->
+    <header class="topbar">
+      <a class="brand" href="#overview">
+        <img src="assets/moneda.jpg" alt="$CTRL Coin" class="brand-coin">
+        <span class="brand-text">
+          <strong>CTRL <span>CAT</span></strong>
+          <small>CRYPTO TERMINAL</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#overview">Resumen</a>
+        <a href="#markets">Mercados</a>
+        <a href="#sentiment">Sentimiento</a>
+        <a href="#radar">Meme radar</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="live-pill"><i>●</i> MARKET LIVE</span>
+        <button id="install" class="btn-install" hidden>＋ Instalar</button>
+        <button id="refresh" class="btn-icon" title="Actualizar datos" aria-label="Actualizar datos">↻</button>
+      </div>
+    </header>
+
+    <main>
+      <!-- SECCIÓN 01: HÉROE CON MARCA Y MONEDA -->
+      <section class="hero" id="overview">
+        <span class="hero-tab">OVERVIEW</span>
+
+        <div class="hero-copy">
+          <label>INTELLIGENCE OVER NOISE /// 01</label>
+          <h1>CONTROL<br>THE <em>CHAOS.</em></h1>
+          <p>Un panorama estratégico del mercado cripto. Datos, contexto y señales; nunca promesas.</p>
+          <div class="hero-tags">
+            <span><i>●</i> BTC · ETH · SOL · NEAR</span>
+            <span><i>●</i> ON-CHAIN RADAR</span>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="cyber-ring"></div>
+          <div class="cyber-ring inner"></div>
+          <img src="assets/moneda.jpg" alt="" class="hero-coin">
+          <img src="assets/ctrl-cat.jpg" alt="CTRL CAT $CTRL" class="hero-logo">
+        </div>
+      </section>
+
+      <!-- SECCIÓN 02: PANORAMA GLOBAL -->
+      <div class="heading">
+        <div>
+          <label>MARKET SNAPSHOT /// 02</label>
+          <h2>Panorama del mercado</h2>
+        </div>
+        <small id="updated">Conectando fuentes…</small>
+      </div>
+
+      <div class="stats">
+        <article>
+          <small>Capitalización global</small>
+          <b id="cap">—</b>
+          <span id="capChange">—</span>
+        </article>
+        <article>
+          <small>Volumen 24 h</small>
+          <b id="vol">—</b>
+          <span>Mercado agregado</span>
+        </article>
+        <article>
+          <small>Dominancia BTC</small>
+          <b id="dom">—</b>
+          <span>Participación de Bitcoin</span>
+        </article>
+        <article>
+          <small>Dominancia USDT</small>
+          <b id="usdtDom">—</b>
+          <span>Refugio en liquidez</span>
+        </article>
+      </div>
+
+      <!-- SECCIÓN 03: ACTIVOS PRINCIPALES -->
+      <section id="markets">
+        <div class="heading">
+          <div>
+            <label>CORE ASSETS /// 03</label>
+            <h2>Activos principales</h2>
+          </div>
+          <small>USD · 24 H</small>
+        </div>
+        <div class="assets" id="assets">Cargando cotizaciones…</div>
+      </section>
+
+      <!-- SECCIÓN 04 Y 05: SENTIMIENTO Y LECTURA TÉCNICA -->
+      <section class="columns" id="sentiment">
+        <article class="panel">
+          <label>CROWD PSYCHOLOGY /// 04</label>
+          <h2>Índice de miedo<br>y codicia</h2>
+          <div class="gauge" id="gauge">
+            <div>
+              <b id="fear">—</b>
+              <small id="fearText">Cargando</small>
+            </div>
+          </div>
+          <small id="fearDate">Fuente: Alternative.me</small>
+          <p>El sentimiento es contexto, no una señal de compra o venta.</p>
+        </article>
+
+        <article class="panel">
+          <label>TECHNICAL CONTEXT /// 05</label>
+          <h2>Lectura técnica rápida</h2>
+          <div id="signals">Analizando momentum…</div>
+          <p>Sesgo heurístico según variación 24 h. Confirma estructura, volumen, soportes y resistencias en un gráfico profesional.</p>
+        </article>
+      </section>
+
+      <!-- SECCIÓN 06: RADAR SOLANA -->
+      <section id="radar">
+        <div class="heading">
+          <div>
+            <label>SOLANA / PUMP.FUN WATCH /// 06</label>
+            <h2>Radar de meme coins</h2>
+            <p class="muted">Perfiles recientes e impulso visible en DEX Screener; toca un token para copiar su contrato (CA).</p>
+          </div>
+          <b class="badge">EXPERIMENTAL</b>
+        </div>
+
+        <div class="filters">
+          <button class="active" data-filter="all">Todos</button>
+          <button data-filter="boost">Con impulso</button>
+          <button data-filter="recent">Perfiles recientes</button>
+          <input
+            type="search"
+            id="radarSearch"
+            class="radar-search"
+            placeholder="Buscar ticker o pegar CA de Solana…"
+            aria-label="Buscar ticker o pegar contrato de Solana"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <small id="radarStatus">Buscando oportunidades…</small>
+        </div>
+
+        <div class="table">
+          <table>
+            <thead>
+              <tr>
+                <th>Token (clic copia CA)</th>
+                <th>Liquidez</th>
+                <th>Vol. 24 h</th>
+                <th>Variación</th>
+                <th>Edad</th>
+                <th>Explorar</th>
+              </tr>
+            </thead>
+            <tbody id="rows">
+              <tr><td colspan="6">Cargando radar…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <aside>
+          <b>⚠ FILTRO DE RIESGO</b> Un token en tendencia puede ser ilíquido, manipulado o abandonar el mercado. Revisa liquidez, concentración de holders, autoridad de mint/freeze, actividad real y distribución. El radar no certifica seguridad.
+        </aside>
+      </section>
+
+      <!-- SECCIÓN 07: CHECKLIST PERSISTENTE -->
+      <section class="check" id="checklist">
+        <div class="check-head">
+          <div>
+            <label>DECISION FRAMEWORK /// 07</label>
+            <h2>Checklist antes de operar</h2>
+          </div>
+          <button type="button" id="resetChecks" class="btn-ghost">↺ Reiniciar</button>
+        </div>
+
+        <div class="checks">
+          <label><input type="checkbox" data-check="ctx"><span><b>Contexto</b><small>¿BTC confirma o contradice la idea?</small></span></label>
+          <label><input type="checkbox" data-check="str"><span><b>Estructura</b><small>¿Hay tendencia, rango y niveles claros?</small></span></label>
+          <label><input type="checkbox" data-check="liq"><span><b>Liquidez</b><small>¿Puedo entrar y salir sin gran deslizamiento?</small></span></label>
+          <label><input type="checkbox" data-check="rsk"><span><b>Riesgo</b><small>¿Tengo invalidación y tamaño definidos?</small></span></label>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-brand">
+        <img src="assets/moneda.jpg" alt="" class="footer-coin">
+        <span>CTRL <em>CAT</em></span>
+      </div>
+      <small>Control the Chaos. · Datos de terceros · No es asesoría financiera.</small>
+      <small id="connection">Conectando…</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
